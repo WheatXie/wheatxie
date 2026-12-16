@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 135" width="390" height="135" font-family="Helvetica,Arial,sans-serif">
+<title>Luma</title>
+<rect x=".5" y=".5" width="389" height="134" rx="21" fill="#090c12" stroke="#262c36"/>
+<g transform="translate(18 14) scale(2.5)" fill="#ffbe74"><path d="M1 2h2v1h1v1h6V3h1V2h2v5h1v5h-2v1H2v-1H0V7h1Z"/><path fill="#211509" d="M3 7h1v2H3ZM10 7h1v2h-1ZM6 9h2v1H6Z"/><path fill="#ffe4b1" d="M15 1h1v1h1v1h-1v1h-1V3h-1V2h1Z"/></g>
+<path d="M354 38l13-13m-12 0h12v12" fill="none" stroke="#9eabbe" stroke-width="2" stroke-linecap="round"/>
+<text x="69" y="41" font-size="23" font-weight="bold" fill="#f2f6fc">Luma</text>
+<text x="22" y="78" font-size="17" fill="#c0cad8">A pixel-art focus timer for the terminal.</text>
+<circle cx="27" cy="108" r="5" fill="#ffbe74"/><text x="41" y="113" font-size="15" fill="#a7b5c6">Go</text></svg>

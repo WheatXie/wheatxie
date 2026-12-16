@@ -16,9 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Get the pinned Ripple renderer
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: Sur1ive/contribution-fx
           ref: 0c7303e3949901701337755cacef30ba2674130b

@@ -1,0 +1,46 @@
+query ($cursor: String) {
+  user(login: "WheatXie") {
+    repositories(
+      first: 100
+      after: $cursor
+      ownerAffiliations: [OWNER]
+      privacy: PUBLIC
+      isFork: false
+    ) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        name
+        description
+        stargazerCount
+        forkCount
+        pushedAt
+        primaryLanguage {
+          name
+        }
+        languages(first: 50, orderBy: { field: SIZE, direction: DESC }) {
+          edges {
+            size
+            node {
+              name
+            }
+          }
+        }
+      }
+    }
+    contributionsCollection {
+      contributionCalendar {
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+            contributionLevel
+            weekday
+          }
+        }
+      }
+    }
+  }
+}

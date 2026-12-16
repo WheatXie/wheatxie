@@ -2,21 +2,46 @@ name: Refresh profile
 on:
   workflow_dispatch:
   schedule:
+    # 04:26 Asia/Shanghai
     - cron: '26 20 * * *'
+
 permissions:
   contents: write
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: Sur1ive/contribution-fx@0c7303e3949901701337755cacef30ba2674130b
+      - name: Get the pinned Ripple renderer
+        uses: actions/checkout@v4
         with:
-          github_user_name: WheatXie
-          outputs: assets/ripple.svg?theme=ripple&palette=ocean&mode=dark&label=true&background=%23090c12
-      - run: node scripts/frame.mjs
-      - run: |
+          repository: Sur1ive/contribution-fx
+          ref: 0c7303e3949901701337755cacef30ba2674130b
+          path: .local/fx
+          persist-credentials: false
+      - name: Fetch GitHub data and render the profile
+        run: node scripts/profile.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Validate SVGs and publish changes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          for path in Path('assets').glob('*.svg'):
+              ElementTree.parse(path)
+          PY
+          git add README.md assets/projects.svg assets/stats.svg assets/ripple.svg assets/*-small.svg
+          if git diff --cached --quiet; then
+            echo "Profile already up to date."
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/ripple.svg
-          git diff --cached --quiet || (git commit -m 'Refresh contribution calendar' && git push)
+          git commit -m 'Refresh public profile data'
+          git push

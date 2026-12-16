@@ -117,19 +117,55 @@ save(
 const links = repos
   .map((r) => "[" + r.name + "](https://github.com/WheatXie/" + r.name + ")")
   .join(" · ");
+// Cap each project's influence proportionally, then emphasize backend work.
+const projectCap = 2_000_000;
+const backendWeight = 3.5;
+const rawBytes = new Map();
+const scores = new Map();
+for (const {
+  languages: { edges },
+} of repos) {
+  const bytes = edges.reduce((sum, edge) => sum + edge.size, 0);
+  if (!bytes) continue;
+  const scale = Math.min(1, projectCap / bytes);
+  for (const {
+    size,
+    node: { name },
+  } of edges) {
+    const weight = name === "Go" || name === "Python" ? backendWeight : 1;
+    rawBytes.set(name, (rawBytes.get(name) ?? 0) + size);
+    scores.set(name, (scores.get(name) ?? 0) + size * scale * weight);
+  }
+}
+const sorted = [...scores].sort((a, b) => b[1] - a[1]);
+const total = sorted.reduce((n, r) => n + r[1], 0);
+if (!total) throw Error("No public language data available");
+const bytesTotal = [...rawBytes.values()].reduce((a, b) => a + b, 0);
+const breakdown = [
+  `This chart highlights my backend work. Each public, non-fork project contributes up to ${projectCap.toLocaleString("en-US")} bytes, split proportionally across its languages. Go and Python then receive a ${backendWeight}× weight. Other languages receive 1×. This profile repository is excluded.`,
+  "",
+  "| Language | Raw bytes | Raw share | Weighted share |",
+  "| --- | ---: | ---: | ---: |",
+  ...sorted.map(([name, score]) => {
+    const bytes = rawBytes.get(name);
+    return `| ${name} | ${bytes.toLocaleString("en-US")} | ${((bytes * 100) / bytesTotal).toFixed(2)}% | ${((score * 100) / total).toFixed(2)}% |`;
+  }),
+].join("\n");
+const original = read("README.md");
+if (!original.includes("<!-- weights -->"))
+  throw Error("Missing language breakdown marker");
 writeFileSync(
   "README.md",
-  read("README.md").replace(
-    /<!-- repos -->[^]*?<!-- end -->/,
-    "<!-- repos -->\n" + links + "\n<!-- end -->",
-  ),
+  original
+    .replace(
+      /<!-- repos -->[^]*?<!-- end -->/,
+      "<!-- repos -->\n" + links + "\n<!-- end -->",
+    )
+    .replace(
+      /<!-- weights -->[^]*?<!-- end weights -->/,
+      "<!-- weights -->\n\n" + breakdown + "\n\n<!-- end weights -->",
+    ),
 );
-const sizes = new Map();
-for (const r of repos)
-  for (const { size, node } of r.languages.edges)
-    sizes.set(node.name, (sizes.get(node.name) || 0) + size);
-const sorted = [...sizes].sort((a, b) => b[1] - a[1]);
-const total = sorted.reduce((n, r) => n + r[1], 0);
 const langs =
   sorted.length > 6
     ? [
@@ -149,9 +185,9 @@ const inks = {
 };
 const languagePlot = (variant) => {
   const dial = variant === "dial";
-  const items = langs.map(([name, bytes]) => ({
+  const items = langs.map(([name, score]) => ({
     name,
-    share: bytes / total,
+    share: score / total,
     ink: inks[name] ?? colors[name] ?? muted,
   }));
   let left = 0;
@@ -270,9 +306,9 @@ const rows = metrics
 save(
   "stats",
   207,
-  "Public non-fork projects and language share by bytes",
+  "Public non-fork projects and weighted language focus",
   card(362, 207, header("stats", "GitHub stats") + rows) +
-    `<g transform="translate(376 0)">${card(440, 207, header("languages", "Languages") + text(416, 31, "By bytes", 12, muted, 400, "end") + strip)}</g>`,
+    `<g transform="translate(376 0)">${card(440, 207, header("languages", "Languages") + text(416, 31, "Weighted", 12, muted, 400, "end") + strip)}</g>`,
 );
 
 // Use the same calendar for both the Ripple grid and the monthly totals.
@@ -386,7 +422,7 @@ compact(
         .replaceAll('x="338"', 'x="416"')
         .replaceAll('width="316"', 'width="394"'),
   ) +
-    `<g transform="translate(0 218)">${card(440, 207, header("languages", "Languages") + text(416, 31, "By bytes", 13, muted, 400, "end") + strip)}</g>`,
+    `<g transform="translate(0 218)">${card(440, 207, header("languages", "Languages") + text(416, 31, "Weighted", 13, muted, 400, "end") + strip)}</g>`,
 );
 compact(
   "ripple",

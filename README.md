@@ -22,4 +22,31 @@
 
 <a href="https://github.com/Sur1ive/contribution-fx"><picture><source media="(max-width: 680px)" srcset="assets/ripple-small.svg"><img width="100%" src="assets/ripple.svg" alt="Contribution calendar and activity over the last year"></picture></a>
 
-<a href="https://github.com/WheatXie?tab=repositories"><picture><source media="(max-width: 680px)" srcset="assets/stats-small.svg"><img width="100%" src="assets/stats.svg" alt="Public GitHub statistics and language usage by bytes"></picture></a>
+<a href="https://github.com/WheatXie?tab=repositories"><picture><source media="(max-width: 680px)" srcset="assets/stats-small.svg"><img width="100%" src="assets/stats.svg" alt="Public GitHub statistics and weighted language focus"></picture></a>
+
+<details>
+<summary>Language weights and raw data</summary>
+
+<!-- weights -->
+
+This chart highlights my backend work. Each public, non-fork project contributes up to 2,000,000 bytes, split proportionally across its languages. Go and Python then receive a 3.5× weight. Other languages receive 1×. This profile repository is excluded.
+
+| Language | Raw bytes | Raw share | Weighted share |
+| --- | ---: | ---: | ---: |
+| Go | 1,614,832 | 7.51% | 42.68% |
+| Python | 1,244,140 | 5.78% | 26.91% |
+| TypeScript | 14,870,435 | 69.14% | 23.81% |
+| CSS | 3,345,761 | 15.56% | 4.35% |
+| Vue | 206,335 | 0.96% | 1.56% |
+| JavaScript | 185,160 | 0.86% | 0.43% |
+| Less | 21,919 | 0.10% | 0.17% |
+| Shell | 12,436 | 0.06% | 0.07% |
+| Dockerfile | 1,970 | 0.01% | 0.01% |
+| PowerShell | 1,761 | 0.01% | 0.01% |
+| HTML | 2,043 | 0.01% | 0.01% |
+| Mako | 704 | 0.00% | 0.00% |
+| Batchfile | 331 | 0.00% | 0.00% |
+
+<!-- end weights -->
+
+</details>

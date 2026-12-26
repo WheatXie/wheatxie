@@ -2,7 +2,7 @@
  <text x="23" y="26" font-size="16" fill="#edf1f7" font-weight="550" text-anchor="start">uiarc-pro-reverse</text>
  <text x="23" y="49" font-size="14" fill="#a9b6c9" font-weight="400" text-anchor="start">React components, previews and MCP tools</text>
  <rect x="261" y="17" width="8" height="8" rx="4" fill="#368bff"/><text x="277" y="26" font-size="13" fill="#98a5b8" font-weight="400" text-anchor="start">TypeScript</text>
- <path transform="translate(372 12) scale(0.82)" d="M10 1l2.8 5.9L19 8l-4.5 4.5 1 6.3L10 16l-5.5 2.8 1-6.3L1 8l6.2-1.1Z" stroke="#ffcc68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none"/><text x="416" y="26" font-size="15" fill="#edf1f7" font-weight="550" text-anchor="end">9</text></g><g transform="translate(0 114)"><rect x="23" y="0" width="394" height="1" rx="0" fill="#202630"/>
+ <path transform="translate(372 12) scale(0.82)" d="M10 1l2.8 5.9L19 8l-4.5 4.5 1 6.3L10 16l-5.5 2.8 1-6.3L1 8l6.2-1.1Z" stroke="#ffcc68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none"/><text x="416" y="26" font-size="15" fill="#edf1f7" font-weight="550" text-anchor="end">11</text></g><g transform="translate(0 114)"><rect x="23" y="0" width="394" height="1" rx="0" fill="#202630"/>
  <text x="23" y="26" font-size="16" fill="#edf1f7" font-weight="550" text-anchor="start">BlogSystem</text>
  <text x="23" y="49" font-size="14" fill="#a9b6c9" font-weight="400" text-anchor="start">A blog with a Go backend and a Vue editor</text>
  <rect x="261" y="17" width="8" height="8" rx="4" fill="#368bff"/><text x="277" y="26" font-size="13" fill="#98a5b8" font-weight="400" text-anchor="start">TypeScript</text>

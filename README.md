@@ -33,12 +33,12 @@ This chart highlights my backend work. Each public, non-fork project contributes
 
 | Language | Raw bytes | Raw share | Weighted share |
 | --- | ---: | ---: | ---: |
-| Go | 1,614,832 | 5.81% | 40.22% |
-| Python | 5,860,984 | 21.08% | 33.43% |
-| TypeScript | 15,891,001 | 57.17% | 20.04% |
-| CSS | 3,594,381 | 12.93% | 3.59% |
-| Vue | 206,335 | 0.74% | 1.47% |
-| JavaScript | 579,202 | 2.08% | 1.00% |
+| Go | 1,614,832 | 5.74% | 40.04% |
+| Python | 6,199,517 | 22.03% | 33.89% |
+| TypeScript | 15,891,001 | 56.48% | 19.83% |
+| CSS | 3,594,381 | 12.77% | 3.55% |
+| Vue | 206,335 | 0.73% | 1.46% |
+| JavaScript | 579,546 | 2.06% | 0.97% |
 | Less | 21,919 | 0.08% | 0.16% |
 | Shell | 13,301 | 0.05% | 0.05% |
 | HTML | 10,646 | 0.04% | 0.02% |
